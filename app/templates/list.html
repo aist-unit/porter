@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Requests · Porter{% endblock %}
+{% block body %}
+<section class="panel">
+  <header class="panel-head">
+    <div>
+      <h1>Requests</h1>
+      <p class="lede">{{ open_count }} open · {{ requests|length }} on the desk</p>
+    </div>
+  </header>
+  <p class="team">Desk team:
+    {% for person in staff %}
+      <span>{{ person.name }}</span>{% if not loop.last %}<span class="dot" aria-hidden="true"> · </span>{% endif %}
+    {% endfor %}
+  </p>
+  {% if requests %}
+  <table>
+    <thead>
+      <tr>
+        <th>Request</th>
+        <th>Location</th>
+        <th>Asked by</th>
+        <th>Status</th>
+        <th>Opened</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in requests %}
+      <tr>
+        <td><a href="/requests/{{ item.id }}">{{ item.title }}</a></td>
+        <td>{{ item.location }}</td>
+        <td>{{ item.requester_name }}</td>
+        <td><span class="pill" data-status="{{ item.status }}">{% if item.status == 'open' %}Open{% else %}Closed{% endif %}</span></td>
+        <td>{{ item.created_at|format_when }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No requests on the desk.</p>
+  {% endif %}
+</section>
+{% endblock %}

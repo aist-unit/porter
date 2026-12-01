@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} · Porter{% endblock %}
+{% block body %}
+<article class="panel">
+  <p class="back"><a href="/">All requests</a></p>
+  <header class="panel-head">
+    <div>
+      <h1>{{ item.title }}</h1>
+      <p class="lede">{{ item.location }} · asked by {{ item.requester_name }}</p>
+    </div>
+    <span class="pill" data-status="{{ item.status }}">{% if item.status == 'open' %}Open{% else %}Closed{% endif %}</span>
+  </header>
+  <p class="details">{{ item.details }}</p>
+  <p class="meta">Opened {{ item.created_at|format_when }}</p>
+  <form method="post" action="/requests/{{ item.id }}/status">
+    {% if item.status == 'open' %}
+      <input type="hidden" name="status" value="closed">
+      <button type="submit">Mark closed</button>
+    {% else %}
+      <input type="hidden" name="status" value="open">
+      <button type="submit">Reopen</button>
+    {% endif %}
+  </form>
+</article>
+{% endblock %}
