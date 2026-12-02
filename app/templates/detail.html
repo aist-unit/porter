@@ -8,11 +8,54 @@
       <h1>{{ item.title }}</h1>
       <p class="lede">{{ item.location }} · asked by {{ item.requester_name }}</p>
     </div>
-    <span class="pill" data-status="{{ item.status }}">{% if item.status == 'open' %}Open{% else %}Closed{% endif %}</span>
+    <span class="pill" data-status="{{ item.status }}" role="status">{% if item.status == 'open' %}Open{% else %}Closed{% endif %}</span>
   </header>
   <p class="details">{{ item.details }}</p>
   <p class="meta">Opened {{ item.created_at|format_when }}</p>
-  <form method="post" action="/requests/{{ item.id }}/status">
+
+  <section class="request-work" aria-labelledby="assignment-heading">
+    <h2 id="assignment-heading">Assignment</h2>
+    <p class="meta">Current owner: <strong>{% if item.assignee_name %}{{ item.assignee_name }}{% else %}Unassigned{% endif %}</strong></p>
+    <form method="post" action="/requests/{{ item.id }}/assignment">
+      <label for="assignee-id">Assign to
+        <select id="assignee-id" name="assignee_id">
+          <option value="" {% if not item.assignee_id %}selected{% endif %}>Unassigned</option>
+          {% for person in staff %}
+          <option value="{{ person.id }}" {% if item.assignee_id == person.id %}selected{% endif %}>{{ person.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="submit">Save assignment</button>
+    </form>
+  </section>
+
+  <section class="request-work notes" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Desk notes <span class="count">{{ item.notes|length }}</span></h2>
+    {% if item.notes %}
+    <ol class="notes-list">
+      {% for note in item.notes %}
+      <li class="note">
+        <p class="note-byline"><strong>{{ note.author_name }}</strong><time datetime="{{ note.created_at }}">{{ note.created_at|format_when }}</time></p>
+        <p class="note-body">{{ note.body }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="empty">No notes yet.</p>
+    {% endif %}
+    <form method="post" action="/requests/{{ item.id }}/notes" class="note-form">
+      <h3>Add a note</h3>
+      <label for="author-name">Written by
+        <input id="author-name" name="author_name" type="text" maxlength="80" required aria-required="true" autocomplete="name">
+      </label>
+      <label for="note-body">Note
+        <textarea id="note-body" name="body" rows="4" maxlength="2000" required aria-required="true"></textarea>
+      </label>
+      <button type="submit">Add note</button>
+    </form>
+  </section>
+
+  <form method="post" action="/requests/{{ item.id }}/status" class="status-action">
     {% if item.status == 'open' %}
       <input type="hidden" name="status" value="closed">
       <button type="submit">Mark closed</button>

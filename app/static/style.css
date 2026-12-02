@@ -166,7 +166,8 @@ form label {
 }
 
 input,
-textarea {
+textarea,
+select {
   display: block;
   width: 100%;
   margin-top: 0.35rem;
@@ -187,6 +188,95 @@ textarea {
 }
 
 .empty { margin: 0.5rem 0 0; }
+
+.request-work {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.request-work h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.request-work h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.request-work form { max-width: 560px; }
+
+.request-work label { margin-top: 0.6rem; }
+
+.request-work select {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.6rem 2rem 0.6rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.notes-list {
+  margin: 0.8rem 0 1.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.note-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.note-byline time,
+.count {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.note-body {
+  margin: 0.45rem 0 0;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-form {
+  margin-top: 1rem;
+}
+
+.status-action { margin-top: 1.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
 @media (max-width: 720px) {
   .top {

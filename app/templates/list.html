@@ -17,11 +17,12 @@
   <table>
     <thead>
       <tr>
-        <th>Request</th>
-        <th>Location</th>
-        <th>Asked by</th>
-        <th>Status</th>
-        <th>Opened</th>
+        <th scope="col">Request</th>
+        <th scope="col">Location</th>
+        <th scope="col">Asked by</th>
+        <th scope="col">Status</th>
+        <th scope="col">Assignee</th>
+        <th scope="col">Opened</th>
       </tr>
     </thead>
     <tbody>
@@ -31,6 +32,7 @@
         <td>{{ item.location }}</td>
         <td>{{ item.requester_name }}</td>
         <td><span class="pill" data-status="{{ item.status }}">{% if item.status == 'open' %}Open{% else %}Closed{% endif %}</span></td>
+        <td>{% if item.assignee_name %}{{ item.assignee_name }}{% else %}Unassigned{% endif %}</td>
         <td>{{ item.created_at|format_when }}</td>
       </tr>
       {% endfor %}

@@ -1,0 +1,331 @@
+{
+  "communities": {
+    "0": [
+      "app_db_connect",
+      "app_db_init_db",
+      "app_db_list_requests",
+      "app_db_py_path",
+      "app_db_rationale_111",
+      "app_db_rationale_96",
+      "sqlite3",
+      "tests_test_requests_rationale_115",
+      "tests_test_requests_rationale_167",
+      "tests_test_requests_rationale_269",
+      "tests_test_requests_rationale_515",
+      "tests_test_requests_rationale_572",
+      "tests_test_requests_test_existing_database_migrates_without_changing_seed_records",
+      "tests_test_requests_test_legacy_database_migration_preserves_six_records_and_adds_new_schema",
+      "tests_test_requests_test_seeded_requests_preserve_the_six_original_records_and_start_unassigned",
+      "tests_test_requests_test_sql_injection_shaped_note_input_does_not_change_neighboring_records",
+      "tests_test_requests_test_sql_injection_shaped_request_and_note_values_remain_data"
+    ],
+    "1": [
+      "app_templates_base_shared_navigation",
+      "app_templates_detail_assignment_interface",
+      "app_templates_detail_desk_notes_interface",
+      "app_templates_detail_status_controls",
+      "app_templates_list_request_list",
+      "app_templates_new_request_form",
+      "docs_product_desk_team",
+      "docs_product_new_request_page",
+      "docs_product_request",
+      "docs_product_request_status_lifecycle",
+      "docs_product_request_validation_rules",
+      "docs_product_requests_page",
+      "docs_product_starting_data"
+    ],
+    "2": [
+      "e2e_package",
+      "e2e_package_devdependencies",
+      "e2e_package_devdependencies_playwright_test",
+      "e2e_package_name",
+      "e2e_package_private",
+      "e2e_package_scripts",
+      "e2e_package_scripts_test",
+      "e2e_playwright_config",
+      "e2e_playwright_config_port",
+      "e2e_request_assignment_notes_spec",
+      "e2e_visual_preflight_spec",
+      "ref_node_fs",
+      "ref_playwright_test"
+    ],
+    "3": [
+      "app_db_list_staff",
+      "app_db_rationale_202",
+      "app_db_set_assignee",
+      "app_main_create_app",
+      "app_main_create_app_db",
+      "app_main_create_app_healthz",
+      "app_main_create_app_home",
+      "app_main_create_app_http_error",
+      "app_main_create_app_request_assignment",
+      "app_main_create_app_request_note",
+      "app_main_py_path",
+      "fastapi"
+    ],
+    "4": [
+      "app_main",
+      "app_main_blank_form",
+      "app_main_create_app_new_request_form",
+      "app_main_create_app_post_request",
+      "app_main_rationale_1",
+      "app_main_validate",
+      "fastapi_responses",
+      "fastapi_staticfiles",
+      "fastapi_templating",
+      "os"
+    ],
+    "5": [
+      "tests_test_requests",
+      "tests_test_requests_rationale_1",
+      "tests_test_requests_rationale_14",
+      "tests_test_requests_rationale_223",
+      "tests_test_requests_rationale_261",
+      "tests_test_requests_rationale_341",
+      "tests_test_requests_test_new_request_appears_on_the_list_and_its_page",
+      "tests_test_requests_test_seeded_desk_lists_the_team_and_six_requests",
+      "tests_test_requests_test_unknown_status_is_rejected",
+      "tests_test_requests_test_valid_status_for_missing_request_is_not_found"
+    ],
+    "6": [
+      "tests_test_requests_create_request",
+      "tests_test_requests_rationale_198",
+      "tests_test_requests_rationale_356",
+      "tests_test_requests_rationale_399",
+      "tests_test_requests_rationale_475",
+      "tests_test_requests_rationale_670",
+      "tests_test_requests_test_note_body_is_html_escaped_on_detail_page",
+      "tests_test_requests_test_note_form_html_requires_both_fields",
+      "tests_test_requests_test_request_assignment_can_be_set_changed_and_cleared",
+      "tests_test_requests_test_request_can_be_closed_and_reopened"
+    ],
+    "7": [
+      "fastapi_testclient",
+      "fixture",
+      "pytest",
+      "tests_conftest",
+      "tests_conftest_client",
+      "tests_test_health",
+      "tests_test_health_test_health_endpoint_returns_non_html_readiness_payload",
+      "tests_test_requests_rationale_597",
+      "tests_test_requests_test_file_database_enforces_staff_and_request_note_integrity"
+    ],
+    "8": [
+      "app_db",
+      "app_db_add_request_note",
+      "app_db_create_request",
+      "app_db_rationale_1",
+      "app_db_rationale_221",
+      "app_db_utc_now",
+      "datetime",
+      "pathlib"
+    ],
+    "9": [
+      "app_db_get_request",
+      "app_db_list_request_notes",
+      "app_db_rationale_243",
+      "app_db_set_status",
+      "app_main_create_app_request_detail",
+      "app_main_create_app_request_status",
+      "connection"
+    ],
+    "10": [
+      "parametrize",
+      "tests_test_requests_rationale_409",
+      "tests_test_requests_rationale_75",
+      "tests_test_requests_rationale_95",
+      "tests_test_requests_test_invalid_request_field_is_rejected_without_persisting_a_row",
+      "tests_test_requests_test_missing_note_field_is_rejected_without_persisting_a_note",
+      "tests_test_requests_test_missing_request_field_is_rejected_without_persisting_a_row"
+    ],
+    "11": [
+      "docs_product_facilities_desk_log",
+      "docs_product_product_rules",
+      "readme_porter",
+      "readme_shared_desk"
+    ],
+    "12": [
+      "app_main_format_when",
+      "tests_test_requests_rationale_663",
+      "tests_test_requests_test_format_when_returns_unparseable_date_unchanged"
+    ],
+    "13": [
+      "re",
+      "tests_test_requests_rationale_425",
+      "tests_test_requests_test_notes_are_required_and_render_in_addition_order_not_on_list"
+    ],
+    "14": [
+      "app_init",
+      "app_init_rationale_1"
+    ],
+    "15": [
+      "app_templates_missing_missing_request_view",
+      "docs_product_missing_request_page"
+    ],
+    "16": [
+      "tests_test_requests_rationale_245",
+      "tests_test_requests_test_unknown_request_is_not_found"
+    ],
+    "17": [
+      "tests_test_requests_rationale_251",
+      "tests_test_requests_test_unknown_request_404_uses_html_for_html_accept_header"
+    ],
+    "18": [
+      "tests_test_requests_rationale_383",
+      "tests_test_requests_test_invalid_or_unknown_assignment_is_rejected_without_state_change"
+    ],
+    "19": [
+      "tests_test_requests_rationale_42",
+      "tests_test_requests_test_blank_title_is_rejected_and_nothing_is_saved"
+    ],
+    "20": [
+      "tests_test_requests_rationale_453",
+      "tests_test_requests_test_note_rejects_blank_and_overlong_fields_and_unknown_request"
+    ],
+    "21": [
+      "tests_test_requests_rationale_489",
+      "tests_test_requests_test_closed_request_accepts_assignment_and_notes_and_keeps_them_on_reopen"
+    ],
+    "22": [
+      "docs_product_request_detail_page"
+    ]
+  },
+  "cohesion": {
+    "0": 0.16911764705882354,
+    "1": 0.16666666666666666,
+    "2": 0.15384615384615385,
+    "3": 0.25757575757575757,
+    "4": 0.2,
+    "5": 0.2,
+    "6": 0.2,
+    "7": 0.2222222222222222,
+    "8": 0.32142857142857145,
+    "9": 0.38095238095238093,
+    "10": 0.2857142857142857,
+    "11": 0.5,
+    "12": 0.6666666666666666,
+    "13": 0.6666666666666666,
+    "14": 1.0,
+    "15": 1.0,
+    "16": 1.0,
+    "17": 1.0,
+    "18": 1.0,
+    "19": 1.0,
+    "20": 1.0,
+    "21": 1.0,
+    "22": 1.0
+  },
+  "gods": [
+    {
+      "id": "app_main_create_app",
+      "label": "create_app()",
+      "degree": 31
+    },
+    {
+      "id": "app_db_connect",
+      "label": "connect()",
+      "degree": 19
+    },
+    {
+      "id": "tests_test_requests_create_request",
+      "label": "_create_request()",
+      "degree": 13
+    },
+    {
+      "id": "app_db_init_db",
+      "label": "init_db()",
+      "degree": 10
+    },
+    {
+      "id": "app_db_list_requests",
+      "label": "list_requests()",
+      "degree": 10
+    },
+    {
+      "id": "app_db_add_request_note",
+      "label": "add_request_note()",
+      "degree": 10
+    },
+    {
+      "id": "app_db_set_assignee",
+      "label": "set_assignee()",
+      "degree": 9
+    },
+    {
+      "id": "app_db_list_request_notes",
+      "label": "list_request_notes()",
+      "degree": 9
+    },
+    {
+      "id": "app_db_get_request",
+      "label": "get_request()",
+      "degree": 8
+    },
+    {
+      "id": "app_db_create_request",
+      "label": "create_request()",
+      "degree": 8
+    }
+  ],
+  "surprises": [
+    {
+      "source": "test_health_endpoint_returns_non_html_readiness_payload()",
+      "target": "create_app()",
+      "source_files": [
+        "tests/test_health.py",
+        "app/main.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities; peripheral node `test_health_endpoint_returns_non_html_readiness_payload()` unexpectedly reaches hub `create_app()`"
+    },
+    {
+      "source": "Request Assignment Interface",
+      "target": "Facilities Request",
+      "source_files": [
+        "app/templates/detail.html",
+        "docs/product.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; peripheral node `Request Assignment Interface` unexpectedly reaches hub `Facilities Request`"
+    },
+    {
+      "source": "Desk Notes Interface",
+      "target": "Facilities Request",
+      "source_files": [
+        "app/templates/detail.html",
+        "docs/product.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; peripheral node `Desk Notes Interface` unexpectedly reaches hub `Facilities Request`"
+    },
+    {
+      "source": "test_file_database_enforces_staff_and_request_note_integrity()",
+      "target": "connect()",
+      "source_files": [
+        "tests/test_requests.py",
+        "app/db.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "test_invalid_request_field_is_rejected_without_persisting_a_row()",
+      "target": "connect()",
+      "source_files": [
+        "tests/test_requests.py",
+        "app/db.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}
