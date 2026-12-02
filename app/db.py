@@ -19,8 +19,19 @@ CREATE TABLE IF NOT EXISTS requests (
     requester_name TEXT NOT NULL,
     location TEXT NOT NULL,
     status TEXT NOT NULL CHECK (status IN ('open', 'closed')),
+    created_at TEXT NOT NULL,
+    assignee_id INTEGER REFERENCES staff(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS request_notes (
+    id INTEGER PRIMARY KEY,
+    request_id INTEGER NOT NULL REFERENCES requests(id) ON DELETE CASCADE,
+    author_name TEXT NOT NULL CHECK (length(trim(author_name)) > 0),
+    body TEXT NOT NULL CHECK (length(trim(body)) > 0),
     created_at TEXT NOT NULL
 );
+CREATE INDEX IF NOT EXISTS idx_request_notes_request_id_id
+    ON request_notes(request_id, id);
 """
 
 STAFF = (
@@ -82,6 +93,14 @@ REQUESTS = (
 
 
 def connect(path: Path) -> sqlite3.Connection:
+    """Open a SQLite connection with row access and foreign keys enabled.
+
+    Args:
+        path: Database file location.
+
+    Returns:
+        An open database connection.
+    """
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
@@ -89,9 +108,18 @@ def connect(path: Path) -> sqlite3.Connection:
 
 
 def init_db(path: Path, *, seed_requests: bool = True) -> None:
+    """Create the schema and add the original seed data when appropriate.
+
+    Args:
+        path: Database file location.
+        seed_requests: Whether to seed the six original requests into an empty table.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     with connect(path) as conn:
         conn.executescript(SCHEMA)
+        columns = {row["name"] for row in conn.execute("PRAGMA table_info(requests)")}
+        if "assignee_id" not in columns:
+            conn.execute("ALTER TABLE requests ADD COLUMN assignee_id INTEGER REFERENCES staff(id) ON DELETE SET NULL")
         if conn.execute("SELECT COUNT(*) AS n FROM staff").fetchone()["n"] == 0:
             conn.executemany(
                 "INSERT INTO staff (name) VALUES (?)",
@@ -120,9 +148,11 @@ def list_staff(conn: sqlite3.Connection) -> list[dict]:
 def list_requests(conn: sqlite3.Connection) -> list[dict]:
     rows = conn.execute(
         """
-        SELECT id, title, details, requester_name, location, status, created_at
+        SELECT requests.id, title, details, requester_name, location, status,
+               created_at, assignee_id, staff.name AS assignee_name
         FROM requests
-        ORDER BY created_at DESC, id DESC
+        LEFT JOIN staff ON staff.id = requests.assignee_id
+        ORDER BY created_at DESC, requests.id DESC
         """
     ).fetchall()
     return [dict(row) for row in rows]
@@ -131,9 +161,11 @@ def list_requests(conn: sqlite3.Connection) -> list[dict]:
 def get_request(conn: sqlite3.Connection, request_id: int) -> dict | None:
     row = conn.execute(
         """
-        SELECT id, title, details, requester_name, location, status, created_at
+        SELECT requests.id, title, details, requester_name, location, status,
+               created_at, assignee_id, staff.name AS assignee_name
         FROM requests
-        WHERE id = ?
+        LEFT JOIN staff ON staff.id = requests.assignee_id
+        WHERE requests.id = ?
         """,
         (request_id,),
     ).fetchone()
@@ -164,3 +196,66 @@ def set_status(conn: sqlite3.Connection, request_id: int, status: str) -> None:
         "UPDATE requests SET status = ? WHERE id = ?",
         (status, request_id),
     )
+
+
+def set_assignee(conn: sqlite3.Connection, request_id: int, staff_id: int | None) -> None:
+    """Assign an existing request to a team member or leave it unassigned.
+
+    Args:
+        conn: Open database connection.
+        request_id: Request receiving the assignment.
+        staff_id: Eligible staff identifier, or None to clear assignment.
+    """
+    conn.execute(
+        "UPDATE requests SET assignee_id = ? WHERE id = ?",
+        (staff_id, request_id),
+    )
+
+
+def add_request_note(
+    conn: sqlite3.Connection,
+    request_id: int,
+    author_name: str,
+    body: str,
+) -> int:
+    """Append an authored note to a request.
+
+    Args:
+        conn: Open database connection.
+        request_id: Request receiving the note.
+        author_name: Person credited with writing the note.
+        body: Note text.
+
+    Returns:
+        Identifier of the inserted note.
+    """
+    cursor = conn.execute(
+        """
+        INSERT INTO request_notes (request_id, author_name, body, created_at)
+        VALUES (?, ?, ?, ?)
+        """,
+        (request_id, author_name, body, utc_now()),
+    )
+    return int(cursor.lastrowid)
+
+
+def list_request_notes(conn: sqlite3.Connection, request_id: int) -> list[dict]:
+    """Return a request's notes in the order they were added.
+
+    Args:
+        conn: Open database connection.
+        request_id: Request whose notes should be returned.
+
+    Returns:
+        Notes ordered oldest first by their stable insertion identifiers.
+    """
+    rows = conn.execute(
+        """
+        SELECT id, author_name, body, created_at
+        FROM request_notes
+        WHERE request_id = ?
+        ORDER BY id ASC
+        """,
+        (request_id,),
+    ).fetchall()
+    return [dict(row) for row in rows]

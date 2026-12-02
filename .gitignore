@@ -1,5 +1,37 @@
+# Python runtime and test artifacts
 .venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
+.coverage
+htmlcov/
 data/
 *.db
+.env
+.env.local
+.env.*.local
+
+# JavaScript and Playwright runtime artifacts
+node_modules/
+playwright-report/
+test-results/
+e2e/porter-visual-preflight.txt
+e2e/porter-list-*.png
+e2e/porter-detail-*.png
+
+# OS/editor noise
+.DS_Store
+.idea/
+.vscode/
+
+# SDLC pipeline working files (kept in workspace, not the source repository)
+PLAN.md
+todos.yaml
+developer_metadata.json
+publish_manifest.yaml
+test_report.yaml
+CHANGELOG.md
+
+# Graph extraction caches (the graph JSON itself is a deliverable)
+graphify-out/cache/
+graphify-out/cost.json
