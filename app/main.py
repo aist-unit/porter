@@ -60,6 +60,11 @@ def create_app(
     def db():
         return connect(path)
 
+    @app.get("/healthz")
+    def healthz():
+        """Report that the HTTP application is ready to serve requests."""
+        return {"status": "ok"}
+
     @app.get("/")
     def home(request: Request):
         """Render requests with their owners and the facilities desk team."""
