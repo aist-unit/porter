@@ -2,7 +2,9 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORTER_DB=/tmp/nexus-demo.sqlite
+    PORTER_DB=/data/porter.db
+
+RUN mkdir -p /data && chmod 0777 /data
 
 WORKDIR /app
 COPY requirements.txt ./requirements.txt
